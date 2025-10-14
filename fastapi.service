@@ -1,0 +1,16 @@
+[Unit]
+Description=FastAPI Gunicorn App
+After=network.target
+
+[Service]
+User=fastapi
+Group=fastapi
+WorkingDirectory=/opt/fastapi
+ExecStart=/opt/fastapi/venv/bin/gunicorn app.main:app \
+    -k uvicorn.workers.UvicornWorker \
+    --workers 4 \
+    --bind 0.0.0.0:8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
